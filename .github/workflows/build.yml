@@ -13,6 +13,12 @@ jobs:
           path: tdesktop
           submodules: recursive
 
+      - name: Setup MSVC Developer Command Prompt
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+          vcvars_ver: 14.44
+
       - name: Prepare folder structure
         shell: cmd
         run: |
@@ -22,21 +28,18 @@ jobs:
       - name: Prepare libraries
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           cd tdesktop\Telegram\build\prepare
           call win.bat
 
       - name: Configure project
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           cd tdesktop\Telegram
           call configure.bat x64 -D TDESKTOP_API_ID=2040 -D TDESKTOP_API_HASH=b18441a1ff607e10a989891a5462e627
 
       - name: Build Release
         shell: cmd
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           msbuild tdesktop\out\Telegram.slnx /p:Configuration=Release /p:Platform=x64 /m
 
       - name: Upload AyuGram.exe
